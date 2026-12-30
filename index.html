@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Workshop Registration</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        
+        <h1 class="site-title">Student Tech Workshop <span>Registration</span></h1>
+      </div>
+      <div class="header-badge">
+        <span class="pulse-dot"></span>
+        Live PHP Form
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container form-shell">
+      <div class="form-card reveal" id="tiltFormCard">
+        <div class="form-intro">
+          <div class="orb-icon" aria-hidden="true">&#9889;</div>
+          <div>
+            <h2>Online Application Form</h2>
+            <p>
+              Register for the 2026 Technical Workshop &amp; Project Expo. Fields marked with
+              <span class="req">*</span> are required. Submitting generates a styled PHP receipt.
+            </p>
+          </div>
+        </div>
+
+        <div class="error-banner" id="errorBanner" role="alert" aria-live="polite"></div>
+
+        <form id="registrationForm" action="submit.php" method="POST" novalidate>
+          <!-- 1. Personal Details -->
+          <fieldset class="form-group-box">
+            <legend>01 &bull; Personal Details</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g., Sultanuddin Badsha Peerzade" required />
+                <small class="field-error" id="err-fullName"></small>
+              </div>
+
+              <div class="field">
+                <label for="usn">USN <span class="req">*</span></label>
+                <input type="text" id="usn" name="usn" placeholder="e.g., 4PM25CS415" maxlength="10" required />
+                <small class="field-error" id="err-usn"></small>
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="e.g., name@gmail.com" required />
+                <small class="field-error" id="err-email"></small>
+              </div>
+
+              <div class="field">
+                <label for="phone">Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10" required />
+                <small class="field-error" id="err-phone"></small>
+              </div>
+
+              <div class="field">
+                <label for="dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="dob" name="dob" required />
+                <small class="field-error" id="err-dob"></small>
+              </div>
+
+              <div class="field">
+                <span class="label-text">Gender <span class="req">*</span></span>
+                <div class="inline-options">
+                  <label class="choice"><input type="radio" name="gender" value="Male" /> Male</label>
+                  <label class="choice"><input type="radio" name="gender" value="Female" /> Female</label>
+                  <label class="choice"><input type="radio" name="gender" value="Other" /> Other</label>
+                </div>
+                <small class="field-error" id="err-gender"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 2. Academic Details -->
+          <fieldset class="form-group-box">
+            <legend>02 &bull; Academic Details</legend>
+            <div class="grid-2">
+              <div class="field full-width">
+                <label for="college">College / Institution <span class="req">*</span></label>
+                <input type="text" id="college" name="college" value="PES Institute of Technology and Management (PESITM)" required />
+                <small class="field-error" id="err-college"></small>
+              </div>
+
+              <div class="field">
+                <label for="branch">Branch / Department <span class="req">*</span></label>
+                <select id="branch" name="branch" required>
+                  <option value="">-- Select Branch --</option>
+                  <option value="Computer Science & Engineering" selected>Computer Science &amp; Engineering (CSE)</option>
+                  <option value="Information Science & Engineering">Information Science &amp; Engineering (ISE)</option>
+                  <option value="Electronics & Communication">Electronics &amp; Communication (ECE)</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering (ME)</option>
+                  <option value="Civil Engineering">Civil Engineering (CV)</option>
+                </select>
+                <small class="field-error" id="err-branch"></small>
+              </div>
+
+              <div class="field">
+                <label for="semester">Semester <span class="req">*</span></label>
+                <select id="semester" name="semester" required>
+                  <option value="">-- Select Semester --</option>
+                  <option value="1st Semester">1st Semester</option>
+                  <option value="2nd Semester">2nd Semester</option>
+                  <option value="3rd Semester">3rd Semester</option>
+                  <option value="4th Semester">4th Semester</option>
+                  <option value="5th Semester" selected>5th Semester</option>
+                  <option value="6th Semester">6th Semester</option>
+                  <option value="7th Semester">7th Semester</option>
+                  <option value="8th Semester">8th Semester</option>
+                </select>
+                <small class="field-error" id="err-semester"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. Workshop Preferences -->
+          <fieldset class="form-group-box">
+            <legend>03 &bull; Track &amp; Skills</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="track">Workshop Track <span class="req">*</span></label>
+                <select id="track" name="track" required>
+                  <option value="">-- Select Track --</option>
+                  <option value="Full-Stack Web Development (HTML, JS & PHP)">Full-Stack Web Development (HTML, JS &amp; PHP)</option>
+                  <option value="Java & DBMS Systems">Java &amp; DBMS Systems</option>
+                  <option value="AI Assistants & Voice Automation">AI Assistants &amp; Voice Automation</option>
+                  <option value="EV & Smart Web Applications">EV &amp; Smart Web Applications</option>
+                </select>
+                <small class="field-error" id="err-track"></small>
+              </div>
+
+              <div class="field">
+                <span class="label-text">Attendance Mode <span class="req">*</span></span>
+                <div class="inline-options">
+                  <label class="choice"><input type="radio" name="mode" value="On-Campus (Offline)" checked /> On-Campus</label>
+                  <label class="choice"><input type="radio" name="mode" value="Live Online" /> Online</label>
+                </div>
+                <small class="field-error" id="err-mode"></small>
+              </div>
+
+              <div class="field full-width">
+                <span class="label-text">Technical Skills (Select at least one) <span class="req">*</span></span>
+                <div class="checkbox-grid">
+                  <label class="choice"><input type="checkbox" name="skills[]" value="Java" /> Java</label>
+                  <label class="choice"><input type="checkbox" name="skills[]" value="C" /> C</label>
+                  <label class="choice"><input type="checkbox" name="skills[]" value="HTML5 & CSS3" /> HTML5 &amp; CSS3</label>
+                  <label class="choice"><input type="checkbox" name="skills[]" value="JavaScript & jQuery" /> JavaScript &amp; jQuery</label>
+                  <label class="choice"><input type="checkbox" name="skills[]" value="PHP" /> PHP</label>
+                  <label class="choice"><input type="checkbox" name="skills[]" value="DBMS / SQL" /> DBMS / SQL</label>
+                </div>
+                <small class="field-error" id="err-skills"></small>
+              </div>
+
+              <div class="field full-width">
+                <label for="address">Residential Address / City <span class="req">*</span></label>
+                <input type="text" id="address" name="address" placeholder="e.g., Mangalwar Pete, Savanur - 581118" required />
+                <small class="field-error" id="err-address"></small>
+              </div>
+
+              <div class="field full-width">
+                <div class="label-row">
+                  <label for="comments">Short Note / Motivation (Optional)</label>
+                  <span class="char-count" id="charCount">0 / 250</span>
+                </div>
+                <textarea id="comments" name="comments" rows="3" maxlength="250" placeholder="Tell us what you want to build or learn..."></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="declaration-box">
+            <label class="choice">
+              <input type="checkbox" id="declaration" name="declaration" value="Agreed" />
+              <span>I confirm that all details entered above are accurate. <span class="req">*</span></span>
+            </label>
+            <small class="field-error" id="err-declaration"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Submit Registration</button>
+            <button type="reset" class="btn btn-secondary" id="resetBtn">Clear Form</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026  &bull;</p>
+      <p>HTML5 &bull; CSS3 &bull; JavaScript &bull; jQuery &bull; PHP</p>
+    </div>
+  </footer>
+</body>
+</html>
